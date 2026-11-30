@@ -1,7 +1,7 @@
 # standards-reading（本地开发版 v0.4.0-dev）
 
-**状态：本地验证中，未发布。用户决定（2026-11-23）：先本地开发验证，
-每日自用，好用后再上传 GitHub。**
+**状态：已发布至 https://github.com/liyang931/standards-reading
+（2026-11-30，v0.4.0-dev，MIT）。**
 
 ## 目录
 - `SKILL.md`——技能主文件（工作流五段：取数/版本核查/提取（决策树）/
