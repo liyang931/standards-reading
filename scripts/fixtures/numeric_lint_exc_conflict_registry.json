@@ -1,0 +1,43 @@
+{
+  "format_version": 1,
+  "standard_id": "GB-EXC-0000",
+  "source_hash": "4de335ac1f196f9d64b3ee0d9ab50f64929c754379e05996ea68f39c99744e7c",
+  "l0_sha256": "4de335ac1f196f9d64b3ee0d9ab50f64929c754379e05996ea68f39c99744e7c",
+  "created": "2026-11-23",
+  "created_by": "Muse",
+  "note": "夹具 (d)：%/‰ 冲突登记",
+  "entries": [
+    {
+      "kind": "percent_permill_conflict",
+      "value": 3,
+      "l0_units": [
+        "%"
+      ],
+      "l2_units": [
+        "‰"
+      ],
+      "clause_ref": "§7.4.5",
+      "clause_number": "7.4.5",
+      "anomaly": "L0 把 3‰ 错识为 3%（同源 OCR 错误，夹具示例）",
+      "evidence": "夹具示例：原图已核 3‰（示例页 p.49）",
+      "result": "verified_correct",
+      "verified_by": "Muse",
+      "verified_date": "2026-11-23",
+      "entry_hash": "0d761bfd7713c4eaea82c6a7a1c3f867a733522c875acde4778a5ba4c41f3599"
+    },
+    {
+      "kind": "l2_unique_high_risk",
+      "token": "3‰",
+      "value": 3,
+      "unit": "‰",
+      "clause_ref": "§7.4.5",
+      "clause_number": "7.4.5",
+      "anomaly": "L2 的 3‰ 在 L0 文本层中作 3%，同一同源错误（夹具示例）",
+      "evidence": "夹具示例：原图已核 3‰（示例页 p.49）",
+      "result": "verified_correct",
+      "verified_by": "Muse",
+      "verified_date": "2026-11-23",
+      "entry_hash": "a32656fc5663a55f62a78fc94f6674bcc50e6818d9cac2a878411f0c19e65620"
+    }
+  ]
+}

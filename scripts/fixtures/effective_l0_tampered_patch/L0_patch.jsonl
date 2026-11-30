@@ -1,0 +1,5 @@
+{"clause_id": "1.0.3", "kind": "heading_insert", "original_value": "L0 未提取到该条文号头", "corrected_value": "1.0.3 工业企业总平面设计必须贯彻十分珍惜和合理利用土地，切实保护耕地的基本国策，因地制宜，合理布置，节约集约用地，提高土地利用率。", "evidence": "夹具：原图目视（已篡改）", "correction_date": "2026-11-23", "insert_after_l0_line": 3, "insert_seq": 0, "anchor_text": "1.0.2 本规范适用于", "pdf_page": 8, "printed_page": 1}
+{"clause_id": "7.4.5", "original_value": "3%", "corrected_value": "3‰（0.3%）", "evidence": "夹具：原图目视", "correction_date": "2026-11-23", "l0_line": 8}
+{"clause_id": "7.4.5", "original_value": "不宜小手", "corrected_value": "不宜小于", "evidence": "夹具：已为修正后形式", "correction_date": "2026-11-23", "l0_line": 9}
+{"clause_id": "第2章", "kind": "heading_insert", "original_value": "L0 未提取到该章标题行", "corrected_value": "2 术语", "evidence": "夹具：目次", "correction_date": "2026-11-23", "insert_after_l0_line": 7, "insert_seq": 0, "pdf_page": 9, "printed_page": 2}
+{"clause_id": "Q&A-residue", "kind": "suppress", "original_value": "依据：PDF 第 9 页，问答\nGB 50187—2012 中『1 总则』的原文要求是什么？\n按 GB 50187—2012 该章节原文：制定本规范。", "corrected_value": "[removed: non-original Q&A residue]", "evidence": "夹具：非原文问答残句", "correction_date": "2026-11-23", "suppress_lines": [10, 12]}

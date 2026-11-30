@@ -1,0 +1,26 @@
+{
+  "format_version": 1,
+  "standard_id": "GB-EXC-0000",
+  "source_hash": "6d0e448c40f5ecd3bc710c092a91ad09e133c839f0947b61d768123058f4c178",
+  "l0_sha256": "6d0e448c40f5ecd3bc710c092a91ad09e133c839f0947b61d768123058f4c178",
+  "created": "2026-11-23",
+  "created_by": "Muse",
+  "note": "夹具 (c1)：篡改条目（改 token，未重算 entry_hash）",
+  "entries": [
+    {
+      "kind": "l2_unique_high_risk",
+      "token": "103m²",
+      "value": 103,
+      "unit": "m²",
+      "clause_ref": "§7.4.5",
+      "clause_number": "7.4.5",
+      "l2_line": 8,
+      "anomaly": "L0 面积行提取为 100m²，L2 值 102m² 不在 L0 文本层中（夹具示例）",
+      "evidence": "夹具示例：原图已核（示例页 p.49）",
+      "result": "verified_correct",
+      "verified_by": "Muse",
+      "verified_date": "2026-11-23",
+      "entry_hash": "a93d59b2f3a6f77dc6d4be63d242d575094afe9bf7dbe0fd4d1e188fe82cb4c8"
+    }
+  ]
+}

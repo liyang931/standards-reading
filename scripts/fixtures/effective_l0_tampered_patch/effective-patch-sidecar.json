@@ -1,0 +1,57 @@
+{
+  "tool": "l0_apply_patch.py",
+  "tool_version": "1.1",
+  "date": "2026-11-23",
+  "effective_l0": true,
+  "output_mode": "0444",
+  "frozen_l0": "/home/hatch/workspace/custom-skills/standards-reading/scripts/fixtures/effective_l0_pass/frozen-L0.txt",
+  "frozen_l0_sha256": "a3165e852c2e6ce6b6ccab17ec4d9879944cb15067f755532f11ac37a3943924",
+  "patch": "/home/hatch/workspace/custom-skills/standards-reading/scripts/fixtures/effective_l0_pass/L0_patch.jsonl",
+  "patch_sha256": "7e4313c977e090b3cec3b8e94c54db9c72ab38e9b9de312fed92bf0b7ab04480",
+  "patched_sha256": "3a974a38660cb51129bb06c61d9fb272d3d37ba4e44e3ae5e2eebdc9d4cc2ac4",
+  "frozen_lines": 12,
+  "patched_lines": 13,
+  "records_applied": 5,
+  "dispositions": [
+    {
+      "clause_id": "1.0.3",
+      "kind": "heading_insert",
+      "anchor_frozen_line": 3,
+      "insert_seq": 0,
+      "patched_line": 4,
+      "disposition": "inserted"
+    },
+    {
+      "clause_id": "第2章",
+      "kind": "heading_insert",
+      "anchor_frozen_line": 7,
+      "insert_seq": 0,
+      "patched_line": 10,
+      "disposition": "inserted"
+    },
+    {
+      "clause_id": "7.4.5",
+      "kind": "correct",
+      "frozen_line": 8,
+      "disposition": "applied",
+      "before": "明沟的纵坡不宜小于 3%，地形平坦的困难地段不宜小于 2%。",
+      "after": "明沟的纵坡不宜小于 3‰（0.3%），地形平坦的困难地段不宜小于 2%。"
+    },
+    {
+      "clause_id": "7.4.5",
+      "kind": "correct",
+      "frozen_line": 9,
+      "disposition": "already_applied",
+      "note": "该行已含 corrected_value，未改动"
+    },
+    {
+      "clause_id": "Q&A-residue",
+      "kind": "suppress",
+      "frozen_lines": [
+        10,
+        12
+      ],
+      "disposition": "suppressed"
+    }
+  ]
+}
