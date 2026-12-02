@@ -28,79 +28,12 @@ USE_BY_STATUS = {
     "future": {"status_only"},
     "unconfirmed": {"none"},
 }
-TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
-
-
-def unique_json_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"重复的 JSON 字段 {key!r}")
-        result[key] = value
-    return result
-
-
-def read_json(raw):
-    return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_json_object)
-
-
-def validate(value, rule, definitions, path="$"):
-    """Validate the keywords used by the bundled schema."""
-    if "$ref" in rule:
-        return validate(value, definitions[rule["$ref"].split("/")[-1]], definitions, path)
-    if "anyOf" in rule:
-        variants = (validate(value, option, definitions, path) for option in rule["anyOf"])
-        return [] if any(not errors for errors in variants) else [f"{path} 格式无效"]
-    if type(value) is not TYPES[rule["type"]]:
-        return [f"{path} 应为 {rule['type']}"]
-    errors = []
-    if type(value) is dict:
-        properties = rule["properties"]
-        errors.extend(f"{path}.{key} 缺失" for key in rule["required"] if key not in value)
-        if not rule.get("additionalProperties", True):
-            errors.extend(f"{path}.{key} 未定义" for key in value if key not in properties)
-        for key in value.keys() & properties.keys():
-            errors.extend(validate(value[key], properties[key], definitions, f"{path}.{key}"))
-    elif type(value) is list:
-        if len(value) < rule.get("minItems", 0):
-            errors.append(f"{path} 条目不足")
-        for index, entry in enumerate(value):
-            errors.extend(validate(entry, rule["items"], definitions, f"{path}[{index}]"))
-    elif type(value) is str:
-        if "enum" in rule and value not in rule["enum"]:
-            errors.append(f"{path} 取值无效")
-        if len(value) < rule.get("minLength", 0) or (
-            "pattern" in rule and not re.search(rule["pattern"], value)
-        ):
-            errors.append(f"{path} 字符串格式无效")
-        if rule.get("format") == "date":
-            try:
-                if date.fromisoformat(value).isoformat() != value:
-                    raise ValueError
-            except ValueError:
-                errors.append(f"{path} 日期无效")
-    return sorted(errors)
+from verification_core import read_json, validate, source_url_ok as valid_url, current_day_matches
 
 
 def claim_sha(claim):
     canonical = json.dumps(claim, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return sha256(canonical.encode("utf-8")).hexdigest()
-
-
-def valid_url(url, live):
-    try:
-        parts = urlsplit(url)
-        host = parts.hostname or ""
-        if parts.scheme != "https" or "." not in host or parts.username is not None:
-            return False
-        if re.search(r"[\s\\]", url):
-            return False
-        if live and (host.split(".")[-1] in {"invalid", "test", "example", "localhost"}
-                     or host in {"example.com", "example.org", "example.net"}):
-            return False
-        return True
-    except ValueError:
-        return False
 
 
 class Gate:
@@ -296,7 +229,7 @@ def check(args, definitions, today=None):
     if args.live or args.replay:
         if ledger["mode"] != "live":
             gate.flag("FIXTURE_MODE", "合成数据不能用于实际发布")
-        if args.live and ledger["checked_on"] != (today or date.today()).isoformat():
+        if args.live and not current_day_matches(ledger["checked_on"], today):
             gate.flag("STALE_RUN", "生产发布须在当前本地日期重新核验；历史记录仅可回放")
         if args.checked_on != ledger["checked_on"]:
             gate.flag("FRESHNESS_PIN", "核验日期须由独立复核者从本次会话提供")

@@ -19,3 +19,8 @@ This branch is a staged development candidate, not a stable release. Existing sk
 - Packaging, installation and publication documentation synchronization.
 
 No synthetic pass rate establishes real-world factual accuracy. Do not merge or label stable before review and actual test results.
+
+## Stage 2
+- Shared validation, URL checks and freshness primitives now use a canonical core with verified standalone copies. Full schema/lifecycle migration remains open.
+- CI uses Ubuntu 22.04 and disables matrix fail-fast after Python 3.9 setup failure on Ubuntu 26.04.
+- Public Songjiang case: reconstructed offline regression for explicit repeal and later historical fiscal disclosure. It is not an independently blinded live test. The original government gazette text was accessible, but the original page image could not be fetched in this session. No private project data is added.

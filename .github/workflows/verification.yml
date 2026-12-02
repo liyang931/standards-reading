@@ -7,8 +7,9 @@ permissions:
   contents: read
 jobs:
   regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.9', '3.12']
     steps:
@@ -16,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
+      - run: python -B tests/test_core_sync.py
       - run: python -B skills/information-verification/tests/run_regressions.py
       - run: python -B skills/evidence-guardian/tests/test_gate.py
       - run: python -B tests/test_claims_gate.py
+      - run: python -B tests/test_songjiang_public.py

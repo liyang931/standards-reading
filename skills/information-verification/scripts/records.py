@@ -6,58 +6,7 @@ from pathlib import Path
 import re
 
 SCHEMA_PATH = Path(__file__).resolve().parents[1] / 'schema' / 'evidence.schema.json'
-TYPES = {'object': dict, 'array': list, 'string': str, 'null': type(None)}
-
-
-def unique_json_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"重复的 JSON 字段 {key!r}")
-        result[key] = value
-    return result
-
-
-def read_json(raw):
-    return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_json_object)
-
-
-def validate(value, rule, definitions, path="$"):
-    """Validate the keywords used by the bundled schema."""
-    if "$ref" in rule:
-        return validate(value, definitions[rule["$ref"].split("/")[-1]], definitions, path)
-    if "anyOf" in rule:
-        variants = (validate(value, option, definitions, path) for option in rule["anyOf"])
-        return [] if any(not errors for errors in variants) else [f"{path} 格式无效"]
-    if type(value) is not TYPES[rule["type"]]:
-        return [f"{path} 应为 {rule['type']}"]
-    errors = []
-    if type(value) is dict:
-        properties = rule["properties"]
-        errors.extend(f"{path}.{key} 缺失" for key in rule["required"] if key not in value)
-        if not rule.get("additionalProperties", True):
-            errors.extend(f"{path}.{key} 未定义" for key in value if key not in properties)
-        for key in value.keys() & properties.keys():
-            errors.extend(validate(value[key], properties[key], definitions, f"{path}.{key}"))
-    elif type(value) is list:
-        if len(value) < rule.get("minItems", 0):
-            errors.append(f"{path} 条目不足")
-        for index, entry in enumerate(value):
-            errors.extend(validate(entry, rule["items"], definitions, f"{path}[{index}]"))
-    elif type(value) is str:
-        if "enum" in rule and value not in rule["enum"]:
-            errors.append(f"{path} 取值无效")
-        if len(value) < rule.get("minLength", 0) or (
-            "pattern" in rule and not re.search(rule["pattern"], value)
-        ):
-            errors.append(f"{path} 字符串格式无效")
-        if rule.get("format") == "date":
-            try:
-                if date.fromisoformat(value).isoformat() != value:
-                    raise ValueError
-            except ValueError:
-                errors.append(f"{path} 日期无效")
-    return sorted(errors)
+from verification_core import read_json, validate
 
 
 def validate_record(data, kind):
