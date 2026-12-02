@@ -1,4 +1,4 @@
-# information-verification v0.1
+# information-verification v0.2 Preview
 
 信息核查与可信度审计 Agent Skill。冻结逐项断言、独立查证、复核引用和金额，并依据确定性门禁交付。通用核心之外附中国政策、工程规范、企业研究检索规则。
 
@@ -11,7 +11,7 @@ python -B tests/run_regressions.py
 python -B scripts/audit.py plan tests/inputs/songjiang.json
 ```
 
-第二条命令只读取待核输入并列出检索任务。`tests/inputs/songjiang.json` 是公开盲测输入。重做真实检索时将检索者置于单独上下文，仅提供该输入、schema 和必要工作规则。独立复核者保存原始检索结果，并提供其账本、冻结 case 的 SHA-256 和实际核验日期。盲测评分所需的答案及留档应由评估者另外保管。
+第二条命令只读取待核输入并列出检索任务。`tests/inputs/songjiang.json` 是公开回归输入（已有公开重放答案，不能再作为盲测）。重做真实检索时将检索者置于单独上下文，仅提供该输入、schema 和必要工作规则。独立复核者保存原始检索结果，并提供其账本、冻结 case 的 SHA-256 和实际核验日期。盲测评分所需的答案及留档应由评估者另外保管。
 
 ```powershell
 python -B scripts/audit.py check --live --case CASE.json --ledger LEDGER.json --case-sha256 CASE_SHA256 --ledger-sha256 LEDGER_SHA256 --checked-on YYYY-MM-DD

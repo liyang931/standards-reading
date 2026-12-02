@@ -1,3 +1,19 @@
+# Verification Skills | 核查技能 v0.2 Preview
+
+**试用版入口：[快速安装、调用和上海案例验收](QUICKSTART.zh-CN.md)**
+
+Two standalone Agent Skills for fact and policy verification, with a shared validation core and an optional host-side strict evidence gate. The original engineering-standard reader remains available at the repository root. See [quick start](QUICKSTART.zh-CN.md), [trust boundary](core/README.md) and [development roadmap](RELIABILITY-ROADMAP.md).
+
+| Skill | Role |
+|---|---|
+| [Information Verification](skills/information-verification/) | Fact, policy and numerical audit |
+| [Evidence Guardian](skills/evidence-guardian/) | Evidence review and release gate |
+| Standards Reading | Engineering standard extraction and calibration (separate dependencies) |
+
+`python -B tools/verify.py self-test` runs the offline suite. `python -B tools/install_skills.py --project PATH` installs both standalone verification skills without overwriting previous versions unless explicitly requested. No live accuracy guarantee.
+
+---
+
 # standards-reading（本地开发版 v0.4.0-dev）
 
 **状态：已发布至 https://github.com/liyang931/standards-reading

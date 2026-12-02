@@ -28,3 +28,6 @@ No synthetic pass rate establishes real-world factual accuracy. Do not merge or 
 ## Stage 3
 - Added opt-in host-side strict gate for protected, externally pinned artifact manifests, source snapshots, search traces and independent scope-discovery outputs. Existing direct gates remain legacy entrypoints, not strict release controls.
 - Added synthetic adversarial tests for stale/tampered artifacts, source text mismatch, missing traces and discovered items/candidates. This is an artifact integrity verifier, not automatic source collection or proof of authenticity; integration with a protected host and independently acquired real cases remains required.
+
+## Stage 4 — usability preview
+- Project-local installer with opt-in backed-up replacement, offline self-test and Songjiang demo commands, explicit status labels and limits. No automatic official-source collection or runtime integration is claimed. Stable release remains blocked by independent real-world validation and trust controls.

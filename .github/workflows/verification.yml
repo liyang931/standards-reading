@@ -23,3 +23,4 @@ jobs:
       - run: python -B tests/test_claims_gate.py
       - run: python -B tests/test_songjiang_public.py
       - run: python -B tests/test_strict_bundle.py
+      - run: python -B tests/test_install.py
