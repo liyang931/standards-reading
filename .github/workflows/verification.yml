@@ -22,3 +22,4 @@ jobs:
       - run: python -B skills/evidence-guardian/tests/test_gate.py
       - run: python -B tests/test_claims_gate.py
       - run: python -B tests/test_songjiang_public.py
+      - run: python -B tests/test_strict_bundle.py

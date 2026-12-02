@@ -24,3 +24,7 @@ No synthetic pass rate establishes real-world factual accuracy. Do not merge or 
 - Shared validation, URL checks and freshness primitives now use a canonical core with verified standalone copies. Full schema/lifecycle migration remains open.
 - CI uses Ubuntu 22.04 and disables matrix fail-fast after Python 3.9 setup failure on Ubuntu 26.04.
 - Public Songjiang case: reconstructed offline regression for explicit repeal and later historical fiscal disclosure. It is not an independently blinded live test. The original government gazette text was accessible, but the original page image could not be fetched in this session. No private project data is added.
+
+## Stage 3
+- Added opt-in host-side strict gate for protected, externally pinned artifact manifests, source snapshots, search traces and independent scope-discovery outputs. Existing direct gates remain legacy entrypoints, not strict release controls.
+- Added synthetic adversarial tests for stale/tampered artifacts, source text mismatch, missing traces and discovered items/candidates. This is an artifact integrity verifier, not automatic source collection or proof of authenticity; integration with a protected host and independently acquired real cases remains required.
