@@ -7,7 +7,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
-TYPES = {'object': dict, 'array': list, 'string': str, 'null': type(None)}
+TYPES = {'object': dict, 'array': list, 'string': str, 'boolean': bool, 'null': type(None)}
 
 
 def unique_json_object(pairs):

@@ -76,7 +76,10 @@ def run_case(case, baseline, directory):
         with paths["ledger"].open("a", encoding="utf-8") as file:
             file.write("\n")
     result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
-    body = json.loads(result.stdout)
+    try:
+        body = json.loads(result.stdout)
+    except ValueError as exc:
+        raise ValueError(f"Gate exit={result.returncode}; stderr={result.stderr[-2000:]}") from exc
     actual = {error["code"] for error in body["errors"]}
     expected = set(case["errors"])
     expect_release = bool(case.get("live") and not expected)
