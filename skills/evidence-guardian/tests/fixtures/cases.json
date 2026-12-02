@@ -1881,5 +1881,25 @@
       }
     ],
     "errors": []
+  },
+  {
+    "name": "stale-live-ledger-rejected",
+    "changes": [],
+    "errors": [
+      "STALE_RUN"
+    ],
+    "live": true,
+    "simulate_live": true,
+    "pins": true,
+    "stale": true
+  },
+  {
+    "name": "historical-replay-never-publishes",
+    "changes": [],
+    "errors": [],
+    "replay": true,
+    "simulate_live": true,
+    "pins": true,
+    "stale": true
   }
 ]

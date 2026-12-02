@@ -15,12 +15,13 @@
 用法：python3 claims_check.py [--claims PATH] [--pdf-dir DIR]
 默认 claims 为 reading-vault/02_Wiki/cross-book/claims.jsonl，
 PDF 在 workspace/downloads/standards-index/。
-退出码：0 全部通过（含跳过项为 0 失败）；1 任一失败。
+退出码：0 内容检查无失败且无跳过项；1 任一失败或跳过（默认）。\n--diagnostic 仅用于结构诊断，允许显式跳过，不能作为权威发布依据。
 """
 
 import argparse
 import hashlib
 import json
+import math
 import re
 import subprocess
 import sys
@@ -77,6 +78,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--claims", default=str(DEFAULT_CLAIMS))
     ap.add_argument("--pdf-dir", default=str(DEFAULT_PDF_DIR))
+    ap.add_argument("--diagnostic", action="store_true", help="仅诊断；不允许将结果用作权威发布")
     args = ap.parse_args()
 
     claims_path = Path(args.claims)
@@ -88,11 +90,18 @@ def main() -> int:
         if not line.strip():
             continue
         try:
-            records.append((i, json.loads(line)))
+            rec = json.loads(line)
+            if not isinstance(rec, dict):
+                failures.append(f"L{i}: 记录必须为 JSON 对象")
+                continue
+            records.append((i, rec))
         except json.JSONDecodeError as e:
             failures.append(f"L{i}: JSON 解析失败：{e}")
 
+    if not records:
+        failures.append('没有任何主张记录')
     ids = set()
+    by_id = {}
     for i, rec in records:
         kind = rec.get("kind")
         required = VALUE_REQUIRED if kind == "value" else (
@@ -105,16 +114,33 @@ def main() -> int:
             failures.append(f"L{i} {rec.get('claim_id')}: 缺字段 {missing}")
         if rec.get("modality_level") not in ("应", "宜"):
             failures.append(f"L{i} {rec.get('claim_id')}: modality_level 非 应/宜")
-        if not isinstance(rec.get("value"), (int, float)):
-            failures.append(f"L{i} {rec.get('claim_id')}: value 非数值")
-        ids.add(rec.get("claim_id"))
+        value = rec.get("value")
+        if type(value) not in (int, float) or not math.isfinite(value):
+            failures.append(f"L{i} {rec.get('claim_id')}: value 非有限数值")
+        cid = rec.get("claim_id")
+        if not isinstance(cid, str) or not cid.strip():
+            failures.append(f"L{i}: claim_id 无效")
+        elif cid in ids:
+            failures.append(f"L{i}: 重复 claim_id {cid}")
+        else:
+            ids.add(cid)
+            by_id[cid] = rec
 
     for i, rec in records:
         cid = rec.get("claim_id")
         if rec.get("kind") == "resolution":
-            for ref in rec.get("references", []):
+            refs = rec.get("references")
+            if not isinstance(refs, list) or not refs or not all(isinstance(r, str) for r in refs):
+                failures.append(f"L{i} {cid}: references 必须为非空 ID 列表")
+                continue
+            for ref in refs:
                 if ref not in ids:
                     failures.append(f"L{i} {cid}: 引用不存在的 claim_id {ref}")
+                elif by_id[ref].get("kind") != "value":
+                    failures.append(f"L{i} {cid}: 裁决仅能引用原始 value 记录，禁止递归或自引用")
+            supports = [by_id[r] for r in refs if r in by_id and by_id[r].get("kind") == "value"]
+            if not any(all(rec.get(k) == s.get(k) for k in ("quantity", "value", "operator", "unit")) for s in supports):
+                failures.append(f"L{i} {cid}: 裁决缺少相同量、数值、运算符及单位的直接依据")
             continue
         if rec.get("kind") != "value":
             continue
@@ -131,7 +157,10 @@ def main() -> int:
         if not pdf or not pdf.exists():
             failures.append(f"L{i} {cid}: 源 PDF 不存在：{src}")
             continue
-        if rec.get("source_hash") and sha256_file(pdf) != rec["source_hash"]:
+        if not isinstance(rec.get("source_hash"), str) or not re.fullmatch(r"[0-9a-fA-F]{64}", rec["source_hash"]):
+            failures.append(f"L{i} {cid}: 本地 PDF 缺少有效 source_hash")
+            continue
+        if sha256_file(pdf) != rec["source_hash"].lower():
             failures.append(f"L{i} {cid}: source_hash 与本地 PDF 不一致")
             continue
         try:
@@ -141,7 +170,7 @@ def main() -> int:
             continue
         # 句末标点各源写法不一（。/；/.），比对时去掉句末标点，只核实质内容
         needle = normalize(rec["text"]).rstrip("。；，、.；")
-        if needle not in page_text:
+        if not needle or needle not in page_text:
             failures.append(
                 f"L{i} {cid}: 原文摘录未在所引文件页 p.{rec['pdf_page']} 文本中找到"
                 "（归一化后比对）")
@@ -152,10 +181,10 @@ def main() -> int:
         print(f"  SKIP: {s}")
     for f in failures:
         print(f"  FAIL: {f}")
-    if failures:
-        print(f"结果：失败 {len(failures)} 项，跳过 {len(skips)} 项")
+    if failures or (skips and not args.diagnostic):
+        print(f"结果：内容检查未通过，失败 {len(failures)} 项，跳过 {len(skips)} 项")
         return 1
-    print(f"结果：通过，跳过 {len(skips)} 项")
+    print(f"结果：{'仅结构诊断' if args.diagnostic else '内容检查通过（不代表权威或现行有效）'}，跳过 {len(skips)} 项")
     return 0
 
 

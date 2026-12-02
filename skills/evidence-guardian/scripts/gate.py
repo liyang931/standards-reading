@@ -275,7 +275,7 @@ class Gate:
         return result
 
 
-def check(args, definitions):
+def check(args, definitions, today=None):
     paths = {"plan": args.plan, "packet": args.packet, "ledger": args.ledger}
     raw = {name: path.read_bytes() for name, path in paths.items()}
     documents = {name: read_json(data) for name, data in raw.items()}
@@ -288,11 +288,16 @@ def check(args, definitions):
         return {"gate_pass": False, "release_ready": False, "errors": schema_errors}, 2
     plan, packet, ledger = (documents[name] for name in paths)
     gate = Gate(plan, packet, ledger, args.live)
+    # Replay retains the live URL checks without enabling release.
+    if args.replay:
+        gate.live = True
     if ledger["plan_sha256"] != sha256(raw["plan"]).hexdigest():
         gate.flag("PLAN_REVIEW_MISMATCH", "独立复核记录与冻结的计划文件不匹配")
-    if args.live:
+    if args.live or args.replay:
         if ledger["mode"] != "live":
             gate.flag("FIXTURE_MODE", "合成数据不能用于实际发布")
+        if args.live and ledger["checked_on"] != (today or date.today()).isoformat():
+            gate.flag("STALE_RUN", "生产发布须在当前本地日期重新核验；历史记录仅可回放")
         if args.checked_on != ledger["checked_on"]:
             gate.flag("FRESHNESS_PIN", "核验日期须由独立复核者从本次会话提供")
         for name, expected in (("plan", args.plan_sha256), ("ledger", args.ledger_sha256)):
@@ -301,6 +306,10 @@ def check(args, definitions):
     elif ledger["mode"] != "fixture":
         gate.flag("OFFLINE_MODE", "离线模式仅用于合成用例")
     result = gate.result(*gate.inspect())
+    if args.replay:
+        result["mode"] = "replay"
+        result["release_ready"] = False
+        result.pop("findings", None)
     return result, 0 if result["gate_pass"] else 1
 
 
@@ -310,7 +319,9 @@ def main():
     checks = commands.add_parser("check", help="验收计划、结论和独立复核记录")
     for name in ("plan", "packet", "ledger"):
         checks.add_argument(f"--{name}", type=Path, required=True)
-    checks.add_argument("--live", action="store_true", help="依据独立摘要执行生产门禁")
+    mode = checks.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help="依据独立摘要执行生产门禁")
+    mode.add_argument("--replay", action="store_true", help="历史记录回放，不允许发布")
     checks.add_argument("--plan-sha256")
     checks.add_argument("--ledger-sha256")
     checks.add_argument("--checked-on")
