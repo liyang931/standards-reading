@@ -1,0 +1,21 @@
+# Reliability & Consolidation (v0.2 development)
+
+This branch is a staged development candidate, not a stable release. Existing skill interfaces remain available.
+
+## Implemented in this stage
+- Reject stale live Evidence Guardian ledgers; historical replay cannot publish.
+- Tighten standards cross-book claim checks; explicit diagnostic mode is not authority verification.
+- Regression CI for both existing skills and new structural claim cases.
+
+## Remaining release blockers
+- Share the evidence schema and lifecycle/validator implementation without breaking existing installations.
+- Independently acquired source snapshots, trusted retrieval metadata and reviewer identity; SHA-256 alone is not source authentication.
+- Independent scope discovery and omitted-candidate tests.
+- Lifecycle event chains for extensions, reinstatement, transition provisions and clause-specific applicability.
+- Semantic entailment, unit/scope and authority-level claim verification.
+- Runtime enforcement in supported hosts; a skill alone cannot force execution.
+- Real held-out cases, baseline comparison, actual false acceptance/rejection and cost measurement.
+- Align official engineering standards sources with the China authority adapter; distinguish full-text coverage from status metadata.
+- Packaging, installation and publication documentation synchronization.
+
+No synthetic pass rate establishes real-world factual accuracy. Do not merge or label stable before review and actual test results.

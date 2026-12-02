@@ -1,0 +1,21 @@
+name: Verification regression
+on:
+  push:
+    branches: [verification-v0.2-reliability]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.9', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -B skills/information-verification/tests/run_regressions.py
+      - run: python -B skills/evidence-guardian/tests/test_gate.py
+      - run: python -B tests/test_claims_gate.py
