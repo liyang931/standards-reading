@@ -28,79 +28,12 @@ USE_BY_STATUS = {
     "future": {"status_only"},
     "unconfirmed": {"none"},
 }
-TYPES = {"object": dict, "array": list, "string": str, "boolean": bool, "null": type(None)}
-
-
-def unique_json_object(pairs):
-    result = {}
-    for key, value in pairs:
-        if key in result:
-            raise ValueError(f"重复的 JSON 字段 {key!r}")
-        result[key] = value
-    return result
-
-
-def read_json(raw):
-    return json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_json_object)
-
-
-def validate(value, rule, definitions, path="$"):
-    """Validate the keywords used by the bundled schema."""
-    if "$ref" in rule:
-        return validate(value, definitions[rule["$ref"].split("/")[-1]], definitions, path)
-    if "anyOf" in rule:
-        variants = (validate(value, option, definitions, path) for option in rule["anyOf"])
-        return [] if any(not errors for errors in variants) else [f"{path} 格式无效"]
-    if type(value) is not TYPES[rule["type"]]:
-        return [f"{path} 应为 {rule['type']}"]
-    errors = []
-    if type(value) is dict:
-        properties = rule["properties"]
-        errors.extend(f"{path}.{key} 缺失" for key in rule["required"] if key not in value)
-        if not rule.get("additionalProperties", True):
-            errors.extend(f"{path}.{key} 未定义" for key in value if key not in properties)
-        for key in value.keys() & properties.keys():
-            errors.extend(validate(value[key], properties[key], definitions, f"{path}.{key}"))
-    elif type(value) is list:
-        if len(value) < rule.get("minItems", 0):
-            errors.append(f"{path} 条目不足")
-        for index, entry in enumerate(value):
-            errors.extend(validate(entry, rule["items"], definitions, f"{path}[{index}]"))
-    elif type(value) is str:
-        if "enum" in rule and value not in rule["enum"]:
-            errors.append(f"{path} 取值无效")
-        if len(value) < rule.get("minLength", 0) or (
-            "pattern" in rule and not re.search(rule["pattern"], value)
-        ):
-            errors.append(f"{path} 字符串格式无效")
-        if rule.get("format") == "date":
-            try:
-                if date.fromisoformat(value).isoformat() != value:
-                    raise ValueError
-            except ValueError:
-                errors.append(f"{path} 日期无效")
-    return sorted(errors)
+from verification_core import read_json, validate, source_url_ok as valid_url, current_day_matches
 
 
 def claim_sha(claim):
     canonical = json.dumps(claim, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     return sha256(canonical.encode("utf-8")).hexdigest()
-
-
-def valid_url(url, live):
-    try:
-        parts = urlsplit(url)
-        host = parts.hostname or ""
-        if parts.scheme != "https" or "." not in host or parts.username is not None:
-            return False
-        if re.search(r"[\s\\]", url):
-            return False
-        if live and (host.split(".")[-1] in {"invalid", "test", "example", "localhost"}
-                     or host in {"example.com", "example.org", "example.net"}):
-            return False
-        return True
-    except ValueError:
-        return False
 
 
 class Gate:
@@ -275,7 +208,7 @@ class Gate:
         return result
 
 
-def check(args, definitions):
+def check(args, definitions, today=None):
     paths = {"plan": args.plan, "packet": args.packet, "ledger": args.ledger}
     raw = {name: path.read_bytes() for name, path in paths.items()}
     documents = {name: read_json(data) for name, data in raw.items()}
@@ -288,11 +221,16 @@ def check(args, definitions):
         return {"gate_pass": False, "release_ready": False, "errors": schema_errors}, 2
     plan, packet, ledger = (documents[name] for name in paths)
     gate = Gate(plan, packet, ledger, args.live)
+    # Replay retains the live URL checks without enabling release.
+    if args.replay:
+        gate.live = True
     if ledger["plan_sha256"] != sha256(raw["plan"]).hexdigest():
         gate.flag("PLAN_REVIEW_MISMATCH", "独立复核记录与冻结的计划文件不匹配")
-    if args.live:
+    if args.live or args.replay:
         if ledger["mode"] != "live":
             gate.flag("FIXTURE_MODE", "合成数据不能用于实际发布")
+        if args.live and not current_day_matches(ledger["checked_on"], today):
+            gate.flag("STALE_RUN", "生产发布须在当前本地日期重新核验；历史记录仅可回放")
         if args.checked_on != ledger["checked_on"]:
             gate.flag("FRESHNESS_PIN", "核验日期须由独立复核者从本次会话提供")
         for name, expected in (("plan", args.plan_sha256), ("ledger", args.ledger_sha256)):
@@ -301,6 +239,10 @@ def check(args, definitions):
     elif ledger["mode"] != "fixture":
         gate.flag("OFFLINE_MODE", "离线模式仅用于合成用例")
     result = gate.result(*gate.inspect())
+    if args.replay:
+        result["mode"] = "replay"
+        result["release_ready"] = False
+        result.pop("findings", None)
     return result, 0 if result["gate_pass"] else 1
 
 
@@ -310,7 +252,9 @@ def main():
     checks = commands.add_parser("check", help="验收计划、结论和独立复核记录")
     for name in ("plan", "packet", "ledger"):
         checks.add_argument(f"--{name}", type=Path, required=True)
-    checks.add_argument("--live", action="store_true", help="依据独立摘要执行生产门禁")
+    mode = checks.add_mutually_exclusive_group()
+    mode.add_argument("--live", action="store_true", help="依据独立摘要执行生产门禁")
+    mode.add_argument("--replay", action="store_true", help="历史记录回放，不允许发布")
     checks.add_argument("--plan-sha256")
     checks.add_argument("--ledger-sha256")
     checks.add_argument("--checked-on")

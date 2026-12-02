@@ -15,18 +15,7 @@ from profiles import needs_official_channel, routes_for
 from records import read_json, validate_record
 
 
-def safe_url(value, live):
-    try:
-        url = urlsplit(value)
-        host = url.hostname or ""
-        if url.scheme != "https" or "." not in host or url.username is not None or re.search(r"[\s\\]", value):
-            return False
-        if live and (host.endswith((".invalid", ".test", ".example")) or
-                     host in {"example.com", "example.org", "example.net"}):
-            return False
-        return True
-    except ValueError:
-        return False
+from verification_core import source_url_ok as safe_url, current_day_matches
 
 
 class Audit:
@@ -294,7 +283,7 @@ def check(args, today=None):
         if (args.case_sha256 != case_sha or args.ledger_sha256 != ledger_sha
                 or args.checked_on != ledger["checked_on"]):
             audit.issue("TRUST_PIN", "生产验收需要独立提供两个文件摘要和核验日")
-        if args.live and ledger["checked_on"] != (today or date.today()).isoformat():
+        if args.live and not current_day_matches(ledger["checked_on"], today):
             audit.issue("STALE_RUN", "生产验收要求在本地当前日重新核验，历史记录可用 replay")
     elif ledger["mode"] != "fixture":
         audit.issue("MODE", "真实记录应在 live 模式下经独立验收")

@@ -2,6 +2,7 @@
 """Run the shipped fixtures through the command-line entry point, with no network."""
 
 from copy import deepcopy
+from datetime import date, timedelta
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -35,6 +36,17 @@ def run_case(case, baseline, directory):
             # Local synthetic addresses exercise the live contract only. No web requests are made.
             source["url"] = source["url"].replace("gov.evidence.invalid", "synthetic.evidence.local")
 
+    if case.get("live") or case.get("replay"):
+        day = date.today()
+        if case.get("stale"):
+            day -= timedelta(days=1)
+        stamp = day.isoformat()
+        data["plan"]["as_of"] = stamp
+        data["ledger"]["checked_on"] = stamp
+        for source in data["ledger"]["sources"]:
+            source["opened_on"] = stamp
+        for search in data["ledger"]["searches"]:
+            search["searched_on"] = stamp
     paths = {name: directory / f"{name}.json" for name in data}
     write(paths["packet"], data["packet"])
     if not case.get("freeze_review") and "SCHEMA" not in case["errors"]:
@@ -54,6 +66,8 @@ def run_case(case, baseline, directory):
         command.extend([f"--{name}", str(path)])
     if case.get("live"):
         command.append("--live")
+    if case.get("replay"):
+        command.append("--replay")
     if case.get("pins"):
         for name in ("plan", "ledger"):
             command.extend([f"--{name}-sha256", sha256(paths[name].read_bytes()).hexdigest()])
@@ -62,7 +76,10 @@ def run_case(case, baseline, directory):
         with paths["ledger"].open("a", encoding="utf-8") as file:
             file.write("\n")
     result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8")
-    body = json.loads(result.stdout)
+    try:
+        body = json.loads(result.stdout)
+    except ValueError as exc:
+        raise ValueError(f"Gate exit={result.returncode}; stderr={result.stderr[-2000:]}") from exc
     actual = {error["code"] for error in body["errors"]}
     expected = set(case["errors"])
     expect_release = bool(case.get("live") and not expected)

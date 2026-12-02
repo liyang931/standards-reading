@@ -52,3 +52,10 @@ v0.1 由 Agent 的实际检索工具或人工进行在线检索，脚本不发�
 | LangChain Open Deep Research | MIT。仅核对项目和许可。 [仓库许可](https://github.com/langchain-ai/open_deep_research) |
 | LastSearch | 公开 SDK、MCP 等为 Apache-2.0，仓库说明私有核验引擎另按 BSL 1.1 提供。 [组件许可](https://github.com/LastSearch-HQ/lastsearch#license) |
 
+
+### v0.2 开发分支：历史回放
+
+`--live` 要求账本核验日等于执行机本地当前日。历史账本可用同样的参数将 `--live` 替换为 `--replay`，始终不输出可发布结论。时钟和独立摘要须由可信宿主保管，哈希不证明来源真实性。
+
+## v0.2 Preview 使用说明
+普通 live 门禁与外部证据链严格验收不同；完整仓库的 core/strict_gate.py 需要由可信宿主调用。项目级安装方法见仓库 QUICKSTART.zh-CN.md。
