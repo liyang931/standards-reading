@@ -1,0 +1,1437 @@
+[
+  {
+    "name": "verified-current-and-unit-conversion",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [],
+    "codes": [],
+    "amount": "60000000"
+  },
+  {
+    "name": "forged-original-quote",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence",
+          0,
+          "quote"
+        ],
+        "value": "伪造文本"
+      }
+    ],
+    "codes": [
+      "QUOTE_MISMATCH"
+    ]
+  },
+  {
+    "name": "secondary-only-citation",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "sources",
+          0,
+          "authority"
+        ],
+        "value": "secondary"
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          0,
+          "sources"
+        ],
+        "value": [
+          "current"
+        ]
+      }
+    ],
+    "codes": [
+      "PRIMARY_MISSING"
+    ]
+  },
+  {
+    "name": "omitted-review",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews"
+        ],
+        "value": [
+          {
+            "claim_id": "math",
+            "verdict": "confirmed",
+            "rationale": "独立比较示例输入、复算及草稿。",
+            "evidence": [
+              {
+                "source_id": "assumptions",
+                "role": "original",
+                "location": "假设表首行",
+                "quote": "示例测算的输入为2亿元与30%。"
+              }
+            ],
+            "events": []
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "REVIEW_MISSING"
+    ]
+  },
+  {
+    "name": "counter-search-omitted",
+    "block": true,
+    "states": {
+      "policy": "search_failed",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "claim_id": "policy",
+            "kind": "original",
+            "query": "合成文件〔2025〕1号 original",
+            "channel": "合成官方库",
+            "trace": "query-original",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "law"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "cleanup",
+            "query": "合成文件〔2025〕1号 cleanup",
+            "channel": "合成官方库",
+            "trace": "query-cleanup",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "revision",
+            "query": "合成文件〔2025〕1号 revision",
+            "channel": "合成官方库",
+            "trace": "query-revision",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "replacement",
+            "query": "合成文件〔2025〕1号 replacement",
+            "channel": "合成官方库",
+            "trace": "query-replacement",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "SEARCH_MISSING"
+    ]
+  },
+  {
+    "name": "candidate-hidden",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "candidates"
+        ],
+        "value": [
+          "counter"
+        ]
+      }
+    ],
+    "codes": [
+      "CANDIDATE_OMITTED"
+    ]
+  },
+  {
+    "name": "original-only-without-current-status",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "PRIMARY_MISSING"
+    ]
+  },
+  {
+    "name": "tool-failure",
+    "block": true,
+    "states": {
+      "policy": "search_failed",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "searches",
+          2,
+          "outcome"
+        ],
+        "value": "failed"
+      }
+    ],
+    "codes": [
+      "SEARCH_FAILED"
+    ]
+  },
+  {
+    "name": "self-review",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviewer"
+        ],
+        "value": "fixture-author"
+      }
+    ],
+    "codes": [
+      "NOT_INDEPENDENT"
+    ]
+  },
+  {
+    "name": "stale-original",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "sources",
+          0,
+          "opened_on"
+        ],
+        "value": "2026-12-01"
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          0,
+          "sources"
+        ],
+        "value": [
+          "current"
+        ]
+      }
+    ],
+    "codes": [
+      "STALE_SOURCE"
+    ]
+  },
+  {
+    "name": "official-conflict",
+    "block": true,
+    "states": {
+      "policy": "conflict",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "verdict"
+        ],
+        "value": "conflict"
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "counter",
+            "role": "counter",
+            "location": "合成正文",
+            "quote": "另一机构发布相反结果。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "scope-inapplicable",
+    "block": true,
+    "states": {
+      "policy": "not_applicable",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "verdict"
+        ],
+        "value": "not_applicable"
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "scope",
+            "role": "scope",
+            "location": "合成正文",
+            "quote": "只适用于不同项目。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "premature-repeal-and-transitive-block",
+    "block": true,
+    "states": {
+      "policy": "expired",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "events"
+        ],
+        "value": [
+          {
+            "kind": "repeal",
+            "on": "2025-11-07",
+            "coverage": "whole",
+            "source_id": "event",
+            "target": "合成文件〔2025〕1号"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "event",
+            "role": "event",
+            "location": "合成正文",
+            "quote": "本办法适用的正式事件示例。"
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "DEPENDENCY_BLOCKED"
+    ],
+    "amount": "60000000",
+    "blockedBy": [
+      "policy"
+    ]
+  },
+  {
+    "name": "future-repeal",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "events"
+        ],
+        "value": [
+          {
+            "kind": "repeal",
+            "on": "2027-01-01",
+            "coverage": "whole",
+            "source_id": "event",
+            "target": "合成文件〔2025〕1号"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "event",
+            "role": "event",
+            "location": "合成正文",
+            "quote": "本办法适用的正式事件示例。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "part-replaced",
+    "block": true,
+    "states": {
+      "policy": "expired",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "events"
+        ],
+        "value": [
+          {
+            "kind": "replace",
+            "on": "2026-06-01",
+            "coverage": "claim",
+            "source_id": "event",
+            "target": "合成文件〔2025〕1号"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "event",
+            "role": "event",
+            "location": "合成正文",
+            "quote": "本办法适用的正式事件示例。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "clause-amended",
+    "block": true,
+    "states": {
+      "policy": "expired",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "events"
+        ],
+        "value": [
+          {
+            "kind": "amend",
+            "on": "2026-01-01",
+            "coverage": "claim",
+            "source_id": "event",
+            "target": "合成文件〔2025〕1号"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "event",
+            "role": "event",
+            "location": "合成正文",
+            "quote": "本办法适用的正式事件示例。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "future-start",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "events"
+        ],
+        "value": [
+          {
+            "kind": "start",
+            "on": "2027-01-01",
+            "coverage": "whole",
+            "source_id": "event",
+            "target": "合成文件〔2025〕1号"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "event",
+            "role": "event",
+            "location": "合成正文",
+            "quote": "本办法适用的正式事件示例。"
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "FUTURE_START"
+    ]
+  },
+  {
+    "name": "other-document-event",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "events"
+        ],
+        "value": [
+          {
+            "kind": "repeal",
+            "on": "2025-11-07",
+            "coverage": "whole",
+            "source_id": "event",
+            "target": "另一个文件"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "event",
+            "role": "event",
+            "location": "合成正文",
+            "quote": "本办法适用的正式事件示例。"
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "EVENT_UNBOUND"
+    ]
+  },
+  {
+    "name": "amount-error",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "conflict"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          1,
+          "expected"
+        ],
+        "value": {
+          "amount": "600",
+          "unit": "万元"
+        }
+      }
+    ],
+    "codes": [
+      "CALC_MISMATCH"
+    ]
+  },
+  {
+    "name": "dimension-error",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          1,
+          "expected"
+        ],
+        "value": {
+          "amount": "6",
+          "unit": "m"
+        }
+      }
+    ],
+    "codes": [
+      "UNIT_ERROR"
+    ]
+  },
+  {
+    "name": "modified-case-after-review",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "scope"
+        ],
+        "value": "换成另一地域"
+      }
+    ],
+    "codes": [
+      "CASE_PIN"
+    ],
+    "tamperCase": true
+  },
+  {
+    "name": "fixture-never-releases",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [],
+    "codes": [],
+    "releaseReady": false
+  },
+  {
+    "name": "arithmetic-free-ref-is-blocked",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          1,
+          "expression"
+        ],
+        "value": {
+          "op": "add",
+          "args": [
+            {
+              "ref": "unlisted"
+            },
+            {
+              "amount": "1",
+              "unit": "元"
+            }
+          ]
+        }
+      }
+    ],
+    "codes": [
+      "CALC_REFERENCE"
+    ]
+  },
+  {
+    "name": "missing-release-pins",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [],
+    "codes": [
+      "TRUST_PIN"
+    ],
+    "live": "unpinned"
+  },
+  {
+    "name": "live-contract-with-synthetic-material",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [],
+    "codes": [],
+    "live": "pinned",
+    "releaseReady": true
+  },
+  {
+    "name": "ledger-tampering",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [],
+    "codes": [
+      "TRUST_PIN"
+    ],
+    "live": "tampered"
+  },
+  {
+    "name": "calculation-only-without-source-review",
+    "block": true,
+    "states": {
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims"
+        ],
+        "value": [
+          {
+            "id": "math",
+            "kind": "calculation",
+            "domain": "cn-policy",
+            "target": "合成文件〔2025〕1号",
+            "statement": "合计6000万元。",
+            "anchor": "计算金额",
+            "scope": "虚构地区，指定项目",
+            "risk": "high",
+            "depends_on": [],
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "amount": "2",
+                  "unit": "亿元"
+                },
+                {
+                  "amount": "30",
+                  "unit": "%"
+                }
+              ]
+            },
+            "expected": {
+              "amount": "6000",
+              "unit": "万元"
+            }
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": []
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews"
+        ],
+        "value": []
+      }
+    ],
+    "codes": [
+      "CALC_REVIEW_MISSING"
+    ]
+  },
+  {
+    "name": "whole-scope-amendment-without-clause",
+    "block": true,
+    "states": {
+      "policy": "insufficient",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "events"
+        ],
+        "value": [
+          {
+            "kind": "amend",
+            "target": "合成文件〔2025〕1号",
+            "on": "2026-01-01",
+            "coverage": "whole",
+            "source_id": "event"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "reviews",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "law",
+            "role": "original",
+            "location": "合成正文",
+            "quote": "本办法列有测试规则。"
+          },
+          {
+            "source_id": "current",
+            "role": "support",
+            "location": "合成正文",
+            "quote": "本办法为现行有效。"
+          },
+          {
+            "source_id": "event",
+            "role": "event",
+            "location": "合成公告",
+            "quote": "本办法适用的正式事件示例。"
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "EVENT_UNBOUND"
+    ]
+  },
+  {
+    "name": "old-signed-record-cannot-release-live",
+    "block": true,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [],
+    "codes": [
+      "STALE_RUN"
+    ],
+    "live": "pinned",
+    "today": "2026-12-03"
+  },
+  {
+    "name": "general-profile",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "domain"
+        ],
+        "value": "general"
+      },
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "kind"
+        ],
+        "value": "fact"
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "claim_id": "policy",
+            "kind": "original",
+            "query": "合成文件〔2025〕1号 original",
+            "channel": "合成官方库",
+            "trace": "query-original",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "law"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "counter",
+            "query": "合成文件〔2025〕1号 counter",
+            "channel": "合成官方库",
+            "trace": "query-counter",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "engineering-profile",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "domain"
+        ],
+        "value": "engineering"
+      },
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "kind"
+        ],
+        "value": "fact"
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "claim_id": "policy",
+            "kind": "original",
+            "query": "合成文件〔2025〕1号 original",
+            "channel": "合成官方库",
+            "trace": "query-original",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "law"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "counter",
+            "query": "合成文件〔2025〕1号 counter",
+            "channel": "合成官方库",
+            "trace": "query-counter",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "replacement",
+            "query": "合成文件〔2025〕1号 replacement",
+            "channel": "合成官方库",
+            "trace": "query-replacement",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "version",
+            "query": "合成文件〔2025〕1号 revision",
+            "channel": "合成官方库",
+            "trace": "query-revision",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "enterprise-profile",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "domain"
+        ],
+        "value": "enterprise"
+      },
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "kind"
+        ],
+        "value": "fact"
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "claim_id": "policy",
+            "kind": "original",
+            "query": "合成文件〔2025〕1号 original",
+            "channel": "合成官方库",
+            "trace": "query-original",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "law"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "counter",
+            "query": "合成文件〔2025〕1号 counter",
+            "channel": "合成官方库",
+            "trace": "query-counter",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "restatement",
+            "query": "合成文件〔2025〕1号 revision",
+            "channel": "合成官方库",
+            "trace": "query-revision",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          }
+        ]
+      }
+    ],
+    "codes": []
+  },
+  {
+    "name": "enterprise-restatement-missing",
+    "block": true,
+    "states": {
+      "policy": "search_failed",
+      "math": "insufficient"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "domain"
+        ],
+        "value": "enterprise"
+      },
+      {
+        "path": [
+          "case",
+          "claims",
+          0,
+          "kind"
+        ],
+        "value": "fact"
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "claim_id": "policy",
+            "kind": "original",
+            "query": "合成文件〔2025〕1号 original",
+            "channel": "合成官方库",
+            "trace": "query-original",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "law"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          },
+          {
+            "claim_id": "policy",
+            "kind": "counter",
+            "query": "合成文件〔2025〕1号 counter",
+            "channel": "合成官方库",
+            "trace": "query-counter",
+            "on": "2026-12-02",
+            "outcome": "checked",
+            "sources": [
+              "current"
+            ],
+            "candidates": [],
+            "note": "合成结果已查阅。"
+          }
+        ]
+      }
+    ],
+    "codes": [
+      "SEARCH_MISSING"
+    ]
+  },
+  {
+    "name": "chained-calculation",
+    "block": false,
+    "states": {
+      "policy": "confirmed",
+      "math": "confirmed",
+      "follow": "confirmed"
+    },
+    "patch": [
+      {
+        "path": [
+          "case",
+          "claims"
+        ],
+        "value": [
+          {
+            "id": "policy",
+            "kind": "policy",
+            "domain": "cn-policy",
+            "target": "合成文件〔2025〕1号",
+            "statement": "测试规则可作为现行依据。",
+            "anchor": "测试规则适用",
+            "scope": "虚构地区，指定项目",
+            "risk": "high",
+            "depends_on": [],
+            "expression": null,
+            "expected": null
+          },
+          {
+            "id": "math",
+            "kind": "calculation",
+            "domain": "cn-policy",
+            "target": "合成文件〔2025〕1号",
+            "statement": "合计6000万元。",
+            "anchor": "计算金额",
+            "scope": "虚构地区，指定项目",
+            "risk": "high",
+            "depends_on": [
+              "policy"
+            ],
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "amount": "2",
+                  "unit": "亿元"
+                },
+                {
+                  "amount": "30",
+                  "unit": "%"
+                }
+              ]
+            },
+            "expected": {
+              "amount": "6000",
+              "unit": "万元"
+            }
+          },
+          {
+            "id": "follow",
+            "kind": "calculation",
+            "domain": "cn-policy",
+            "target": "合成文件〔2025〕1号",
+            "statement": "复算金额为600万元。",
+            "anchor": "计算金额",
+            "scope": "虚构地区，指定项目",
+            "risk": "low",
+            "depends_on": [
+              "math"
+            ],
+            "expression": {
+              "op": "multiply",
+              "args": [
+                {
+                  "ref": "math"
+                },
+                {
+                  "amount": "10",
+                  "unit": "%"
+                }
+              ]
+            },
+            "expected": {
+              "amount": "600",
+              "unit": "万元"
+            }
+          }
+        ]
+      }
+    ],
+    "codes": []
+  }
+]

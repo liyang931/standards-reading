@@ -1,0 +1,499 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evidence Guardian 0.1 inputs",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/plan"
+    },
+    {
+      "$ref": "#/$defs/packet"
+    },
+    {
+      "$ref": "#/$defs/ledger"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,79}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "day": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "original",
+        "counter",
+        "version",
+        "cleanup",
+        "revision",
+        "replacement"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "revoked",
+        "superseded",
+        "partially_invalid",
+        "future",
+        "unconfirmed"
+      ]
+    },
+    "requirement": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "channel",
+        "route"
+      ],
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "channel": {
+          "$ref": "#/$defs/id"
+        },
+        "route": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "domain",
+        "target",
+        "scope",
+        "dynamic",
+        "requirements"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "general",
+            "cn-policy",
+            "cn-engineering"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "dynamic": {
+          "type": "boolean"
+        },
+        "requirements": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/requirement"
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "role",
+        "location",
+        "quote"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "original",
+            "status",
+            "notice",
+            "replacement",
+            "counter"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/text"
+        },
+        "quote": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "statement",
+        "status",
+        "use",
+        "basis",
+        "effective_on",
+        "evidence",
+        "affected_scope"
+      ],
+      "properties": {
+        "item_id": {
+          "$ref": "#/$defs/id"
+        },
+        "statement": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "$ref": "#/$defs/status"
+        },
+        "use": {
+          "type": "string",
+          "enum": [
+            "as_basis",
+            "status_only",
+            "none"
+          ]
+        },
+        "basis": {
+          "$ref": "#/$defs/text"
+        },
+        "effective_on": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/day"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "affected_scope": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "authority",
+        "publisher",
+        "url",
+        "opened_on",
+        "tool_ref",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "document",
+            "official_index",
+            "discovery"
+          ]
+        },
+        "authority": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        },
+        "publisher": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/text"
+        },
+        "opened_on": {
+          "$ref": "#/$defs/day"
+        },
+        "tool_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "kind",
+        "channel",
+        "route",
+        "query",
+        "tool_ref",
+        "searched_on",
+        "state",
+        "source_ids",
+        "candidate_ids",
+        "notes"
+      ],
+      "properties": {
+        "item_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/kind"
+        },
+        "channel": {
+          "$ref": "#/$defs/id"
+        },
+        "route": {
+          "$ref": "#/$defs/text"
+        },
+        "query": {
+          "$ref": "#/$defs/text"
+        },
+        "tool_ref": {
+          "$ref": "#/$defs/text"
+        },
+        "searched_on": {
+          "$ref": "#/$defs/day"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "checked",
+            "unavailable"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "candidate_ids": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item_id",
+        "claim_sha256",
+        "decision",
+        "notes"
+      ],
+      "properties": {
+        "item_id": {
+          "$ref": "#/$defs/id"
+        },
+        "claim_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "decision": {
+          "type": "string",
+          "enum": [
+            "accept",
+            "defer"
+          ]
+        },
+        "notes": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "version",
+        "run_id",
+        "as_of",
+        "items"
+      ],
+      "properties": {
+        "record": {
+          "type": "string",
+          "enum": [
+            "plan"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "enum": [
+            "0.1"
+          ]
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "as_of": {
+          "$ref": "#/$defs/day"
+        },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      }
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "version",
+        "run_id",
+        "author",
+        "claims"
+      ],
+      "properties": {
+        "record": {
+          "type": "string",
+          "enum": [
+            "packet"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "enum": [
+            "0.1"
+          ]
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "author": {
+          "$ref": "#/$defs/id"
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "version",
+        "run_id",
+        "mode",
+        "reviewer",
+        "checked_on",
+        "sources",
+        "searches",
+        "reviews",
+        "plan_sha256"
+      ],
+      "properties": {
+        "record": {
+          "type": "string",
+          "enum": [
+            "ledger"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "enum": [
+            "0.1"
+          ]
+        },
+        "run_id": {
+          "$ref": "#/$defs/id"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "live",
+            "fixture"
+          ]
+        },
+        "reviewer": {
+          "$ref": "#/$defs/id"
+        },
+        "checked_on": {
+          "$ref": "#/$defs/day"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "searches": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/search"
+          }
+        },
+        "reviews": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/review"
+          }
+        },
+        "plan_sha256": {
+          "$ref": "#/$defs/sha"
+        }
+      }
+    }
+  }
+}

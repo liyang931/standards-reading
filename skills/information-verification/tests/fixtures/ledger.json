@@ -1,0 +1,179 @@
+{
+  "record": "ledger",
+  "version": "0.1",
+  "case_id": "basic",
+  "mode": "fixture",
+  "reviewer": "fixture-reviewer",
+  "case_sha256": "bd9b6179a589a88fb8f61de8ee2ccec3de7de681dfcdbd78641f92f4fe4ac4f1",
+  "checked_on": "2026-12-02",
+  "sources": [
+    {
+      "id": "law",
+      "url": "https://official.fixture.invalid/law",
+      "publisher": "合成官方机构",
+      "authority": "primary",
+      "kind": "document",
+      "opened_on": "2026-12-02",
+      "trace": "source-law",
+      "text": "本办法列有测试规则。"
+    },
+    {
+      "id": "current",
+      "url": "https://official.fixture.invalid/current",
+      "publisher": "合成官方机构",
+      "authority": "primary",
+      "kind": "index",
+      "opened_on": "2026-12-02",
+      "trace": "source-current",
+      "text": "本办法为现行有效。"
+    },
+    {
+      "id": "event",
+      "url": "https://official.fixture.invalid/event",
+      "publisher": "合成官方机构",
+      "authority": "primary",
+      "kind": "document",
+      "opened_on": "2026-12-02",
+      "trace": "source-event",
+      "text": "本办法适用的正式事件示例。"
+    },
+    {
+      "id": "scope",
+      "url": "https://official.fixture.invalid/scope",
+      "publisher": "合成官方机构",
+      "authority": "primary",
+      "kind": "document",
+      "opened_on": "2026-12-02",
+      "trace": "source-scope",
+      "text": "只适用于不同项目。"
+    },
+    {
+      "id": "counter",
+      "url": "https://official.fixture.invalid/counter",
+      "publisher": "合成官方机构",
+      "authority": "primary",
+      "kind": "document",
+      "opened_on": "2026-12-02",
+      "trace": "source-counter",
+      "text": "另一机构发布相反结果。"
+    },
+    {
+      "id": "assumptions",
+      "url": "https://official.fixture.invalid/assumptions",
+      "publisher": "合成官方机构",
+      "authority": "primary",
+      "kind": "document",
+      "opened_on": "2026-12-02",
+      "trace": "source-assumptions",
+      "text": "示例测算的输入为2亿元与30%。"
+    }
+  ],
+  "searches": [
+    {
+      "claim_id": "policy",
+      "kind": "original",
+      "query": "合成文件〔2025〕1号 original",
+      "channel": "合成官方库",
+      "trace": "query-original",
+      "on": "2026-12-02",
+      "outcome": "checked",
+      "sources": [
+        "law"
+      ],
+      "candidates": [],
+      "note": "合成结果已查阅。"
+    },
+    {
+      "claim_id": "policy",
+      "kind": "counter",
+      "query": "合成文件〔2025〕1号 counter",
+      "channel": "合成官方库",
+      "trace": "query-counter",
+      "on": "2026-12-02",
+      "outcome": "checked",
+      "sources": [
+        "current"
+      ],
+      "candidates": [],
+      "note": "合成结果已查阅。"
+    },
+    {
+      "claim_id": "policy",
+      "kind": "cleanup",
+      "query": "合成文件〔2025〕1号 cleanup",
+      "channel": "合成官方库",
+      "trace": "query-cleanup",
+      "on": "2026-12-02",
+      "outcome": "checked",
+      "sources": [
+        "current"
+      ],
+      "candidates": [],
+      "note": "合成结果已查阅。"
+    },
+    {
+      "claim_id": "policy",
+      "kind": "revision",
+      "query": "合成文件〔2025〕1号 revision",
+      "channel": "合成官方库",
+      "trace": "query-revision",
+      "on": "2026-12-02",
+      "outcome": "checked",
+      "sources": [
+        "current"
+      ],
+      "candidates": [],
+      "note": "合成结果已查阅。"
+    },
+    {
+      "claim_id": "policy",
+      "kind": "replacement",
+      "query": "合成文件〔2025〕1号 replacement",
+      "channel": "合成官方库",
+      "trace": "query-replacement",
+      "on": "2026-12-02",
+      "outcome": "checked",
+      "sources": [
+        "current"
+      ],
+      "candidates": [],
+      "note": "合成结果已查阅。"
+    }
+  ],
+  "reviews": [
+    {
+      "claim_id": "policy",
+      "verdict": "confirmed",
+      "rationale": "合成证据已核查。",
+      "evidence": [
+        {
+          "source_id": "law",
+          "role": "original",
+          "location": "合成正文",
+          "quote": "本办法列有测试规则。"
+        },
+        {
+          "source_id": "current",
+          "role": "support",
+          "location": "合成正文",
+          "quote": "本办法为现行有效。"
+        }
+      ],
+      "events": []
+    },
+    {
+      "claim_id": "math",
+      "verdict": "confirmed",
+      "rationale": "独立比较示例输入、复算及草稿。",
+      "evidence": [
+        {
+          "source_id": "assumptions",
+          "role": "original",
+          "location": "假设表首行",
+          "quote": "示例测算的输入为2亿元与30%。"
+        }
+      ],
+      "events": []
+    }
+  ]
+}

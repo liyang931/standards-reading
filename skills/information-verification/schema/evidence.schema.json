@@ -1,0 +1,534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Information Verification case and evidence ledger",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/case"
+    },
+    {
+      "$ref": "#/$defs/ledger"
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,79}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "sha": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "amount": {
+      "type": "string",
+      "pattern": "^-?[0-9]{1,20}(\\.[0-9]{1,12})?$"
+    },
+    "route": {
+      "type": "string",
+      "enum": [
+        "original",
+        "counter",
+        "cleanup",
+        "revision",
+        "replacement",
+        "version",
+        "restatement"
+      ]
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount",
+        "unit"
+      ],
+      "properties": {
+        "amount": {
+          "$ref": "#/$defs/amount"
+        },
+        "unit": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "argument": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/quantity"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "ref"
+          ],
+          "properties": {
+            "ref": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    },
+    "expression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "op",
+        "args"
+      ],
+      "properties": {
+        "op": {
+          "type": "string",
+          "enum": [
+            "add",
+            "subtract",
+            "multiply",
+            "divide",
+            "min",
+            "max"
+          ]
+        },
+        "args": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "$ref": "#/$defs/argument"
+          }
+        }
+      }
+    },
+    "claim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "domain",
+        "target",
+        "statement",
+        "anchor",
+        "scope",
+        "risk",
+        "depends_on",
+        "expression",
+        "expected"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fact",
+            "policy",
+            "calculation"
+          ]
+        },
+        "domain": {
+          "type": "string",
+          "enum": [
+            "general",
+            "cn-policy",
+            "engineering",
+            "enterprise"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/text"
+        },
+        "statement": {
+          "$ref": "#/$defs/text"
+        },
+        "anchor": {
+          "$ref": "#/$defs/text"
+        },
+        "scope": {
+          "$ref": "#/$defs/text"
+        },
+        "risk": {
+          "type": "string",
+          "enum": [
+            "low",
+            "high"
+          ]
+        },
+        "depends_on": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "expression": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/expression"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "expected": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "url",
+        "publisher",
+        "authority",
+        "kind",
+        "opened_on",
+        "trace",
+        "text"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "url": {
+          "$ref": "#/$defs/text"
+        },
+        "publisher": {
+          "$ref": "#/$defs/text"
+        },
+        "authority": {
+          "type": "string",
+          "enum": [
+            "primary",
+            "secondary"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "document",
+            "index",
+            "search_trace"
+          ]
+        },
+        "opened_on": {
+          "$ref": "#/$defs/date"
+        },
+        "trace": {
+          "$ref": "#/$defs/text"
+        },
+        "text": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "search": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "kind",
+        "query",
+        "channel",
+        "trace",
+        "on",
+        "outcome",
+        "sources",
+        "candidates",
+        "note"
+      ],
+      "properties": {
+        "claim_id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "$ref": "#/$defs/route"
+        },
+        "query": {
+          "$ref": "#/$defs/text"
+        },
+        "channel": {
+          "$ref": "#/$defs/text"
+        },
+        "trace": {
+          "$ref": "#/$defs/text"
+        },
+        "on": {
+          "$ref": "#/$defs/date"
+        },
+        "outcome": {
+          "type": "string",
+          "enum": [
+            "checked",
+            "failed"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "candidates": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "role",
+        "location",
+        "quote"
+      ],
+      "properties": {
+        "source_id": {
+          "$ref": "#/$defs/id"
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "original",
+            "support",
+            "counter",
+            "scope",
+            "event"
+          ]
+        },
+        "location": {
+          "$ref": "#/$defs/text"
+        },
+        "quote": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target",
+        "on",
+        "coverage",
+        "source_id"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "repeal",
+            "replace",
+            "expiry",
+            "amend",
+            "start"
+          ]
+        },
+        "target": {
+          "$ref": "#/$defs/text"
+        },
+        "on": {
+          "$ref": "#/$defs/date"
+        },
+        "coverage": {
+          "type": "string",
+          "enum": [
+            "whole",
+            "claim"
+          ]
+        },
+        "source_id": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "claim_id",
+        "verdict",
+        "rationale",
+        "evidence",
+        "events"
+      ],
+      "properties": {
+        "claim_id": {
+          "$ref": "#/$defs/id"
+        },
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "confirmed",
+            "conflict",
+            "insufficient",
+            "search_failed",
+            "not_applicable"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/text"
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
+        },
+        "events": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/event"
+          }
+        }
+      }
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "version",
+        "case_id",
+        "author",
+        "as_of",
+        "brief",
+        "claims"
+      ],
+      "properties": {
+        "record": {
+          "type": "string",
+          "enum": [
+            "case"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "enum": [
+            "0.1"
+          ]
+        },
+        "case_id": {
+          "$ref": "#/$defs/id"
+        },
+        "author": {
+          "$ref": "#/$defs/id"
+        },
+        "as_of": {
+          "$ref": "#/$defs/date"
+        },
+        "brief": {
+          "$ref": "#/$defs/text"
+        },
+        "claims": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/claim"
+          }
+        }
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record",
+        "version",
+        "case_id",
+        "mode",
+        "reviewer",
+        "case_sha256",
+        "checked_on",
+        "sources",
+        "searches",
+        "reviews"
+      ],
+      "properties": {
+        "record": {
+          "type": "string",
+          "enum": [
+            "ledger"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "enum": [
+            "0.1"
+          ]
+        },
+        "case_id": {
+          "$ref": "#/$defs/id"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "live",
+            "fixture"
+          ]
+        },
+        "reviewer": {
+          "$ref": "#/$defs/id"
+        },
+        "case_sha256": {
+          "$ref": "#/$defs/sha"
+        },
+        "checked_on": {
+          "$ref": "#/$defs/date"
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "searches": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/search"
+          }
+        },
+        "reviews": {
+          "type": "array",
+          "minItems": 0,
+          "items": {
+            "$ref": "#/$defs/review"
+          }
+        }
+      }
+    }
+  }
+}

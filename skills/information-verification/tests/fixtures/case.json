@@ -1,0 +1,53 @@
+{
+  "record": "case",
+  "version": "0.1",
+  "case_id": "basic",
+  "author": "fixture-author",
+  "as_of": "2026-12-02",
+  "brief": "测试规则适用。计算金额。",
+  "claims": [
+    {
+      "id": "policy",
+      "kind": "policy",
+      "domain": "cn-policy",
+      "target": "合成文件〔2025〕1号",
+      "statement": "测试规则可作为现行依据。",
+      "anchor": "测试规则适用",
+      "scope": "虚构地区，指定项目",
+      "risk": "high",
+      "depends_on": [],
+      "expression": null,
+      "expected": null
+    },
+    {
+      "id": "math",
+      "kind": "calculation",
+      "domain": "cn-policy",
+      "target": "合成文件〔2025〕1号",
+      "statement": "合计6000万元。",
+      "anchor": "计算金额",
+      "scope": "虚构地区，指定项目",
+      "risk": "high",
+      "depends_on": [
+        "policy"
+      ],
+      "expression": {
+        "op": "multiply",
+        "args": [
+          {
+            "amount": "2",
+            "unit": "亿元"
+          },
+          {
+            "amount": "30",
+            "unit": "%"
+          }
+        ]
+      },
+      "expected": {
+        "amount": "6000",
+        "unit": "万元"
+      }
+    }
+  ]
+}

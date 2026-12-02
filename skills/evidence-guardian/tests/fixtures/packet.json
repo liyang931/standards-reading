@@ -1,0 +1,31 @@
+{
+  "record": "packet",
+  "version": "0.1",
+  "run_id": "offline-1",
+  "author": "fixture-writer",
+  "claims": [
+    {
+      "item_id": "sample-a",
+      "statement": "该示例办法在判断日现行有效。",
+      "status": "verified",
+      "use": "as_basis",
+      "basis": "官方正文与状态表互相印证。",
+      "effective_on": "2025-09-01",
+      "evidence": [
+        {
+          "source_id": "doc",
+          "role": "original",
+          "location": "第一条",
+          "quote": "本办法适用于示例地区。"
+        },
+        {
+          "source_id": "register",
+          "role": "status",
+          "location": "文件状态",
+          "quote": "截至2026年12月2日，本办法为现行有效。"
+        }
+      ],
+      "affected_scope": null
+    }
+  ]
+}

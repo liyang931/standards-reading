@@ -1,0 +1,208 @@
+{
+  "record": "ledger",
+  "version": "0.1",
+  "run_id": "offline-1",
+  "mode": "fixture",
+  "reviewer": "fixture-checker",
+  "checked_on": "2026-12-02",
+  "sources": [
+    {
+      "id": "doc",
+      "kind": "document",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/doc",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-doc",
+      "text": "本办法适用于示例地区。"
+    },
+    {
+      "id": "register",
+      "kind": "official_index",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/register",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-register",
+      "text": "截至2026年12月2日，本办法为现行有效。"
+    },
+    {
+      "id": "repeal",
+      "kind": "document",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/repeal",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-repeal",
+      "text": "测试〔2025〕1号自2026年6月1日起废止。"
+    },
+    {
+      "id": "replace-notice",
+      "kind": "document",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/replace-notice",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-replace-notice",
+      "text": "测试〔2025〕1号自2026年8月1日起由测试〔2026〕2号替代。"
+    },
+    {
+      "id": "partial",
+      "kind": "document",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/partial",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-partial",
+      "text": "自2026年9月1日起废止测试〔2025〕1号第七条。"
+    },
+    {
+      "id": "future-notice",
+      "kind": "document",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/future-notice",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-future-notice",
+      "text": "测试〔2025〕1号于2027年1月1日施行。"
+    },
+    {
+      "id": "new-doc",
+      "kind": "document",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/new-doc",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-new-doc",
+      "text": "测试〔2026〕2号自2026年8月1日起施行。"
+    },
+    {
+      "id": "cleanup",
+      "kind": "official_index",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/cleanup",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-cleanup",
+      "text": "离线合成索引。"
+    },
+    {
+      "id": "revision",
+      "kind": "official_index",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/revision",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-revision",
+      "text": "离线合成索引。"
+    },
+    {
+      "id": "replacement",
+      "kind": "official_index",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/replacement",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-replacement",
+      "text": "离线合成索引。"
+    },
+    {
+      "id": "counter",
+      "kind": "official_index",
+      "authority": "primary",
+      "publisher": "虚构发布机关",
+      "url": "https://gov.evidence.invalid/counter",
+      "opened_on": "2026-12-02",
+      "tool_ref": "source-result-counter",
+      "text": "离线合成索引。"
+    }
+  ],
+  "searches": [
+    {
+      "item_id": "sample-a",
+      "kind": "original",
+      "channel": "original-route",
+      "route": "发布机关文件库",
+      "query": "测试〔2025〕1号 发布机关文件库",
+      "tool_ref": "search-result-0",
+      "searched_on": "2026-12-02",
+      "state": "checked",
+      "source_ids": [
+        "doc"
+      ],
+      "candidate_ids": [
+        "doc"
+      ],
+      "notes": "找到匹配的虚构发布机关原文。"
+    },
+    {
+      "item_id": "sample-a",
+      "kind": "cleanup",
+      "channel": "cleanup-route",
+      "route": "清理及废止公告",
+      "query": "测试〔2025〕1号 清理及废止公告",
+      "tool_ref": "search-result-1",
+      "searched_on": "2026-12-02",
+      "state": "checked",
+      "source_ids": [
+        "cleanup"
+      ],
+      "candidate_ids": [],
+      "notes": "在本合成索引中没有可能改变当前判断的结果。"
+    },
+    {
+      "item_id": "sample-a",
+      "kind": "revision",
+      "channel": "revision-route",
+      "route": "修订及勘误公告",
+      "query": "测试〔2025〕1号 修订及勘误公告",
+      "tool_ref": "search-result-2",
+      "searched_on": "2026-12-02",
+      "state": "checked",
+      "source_ids": [
+        "revision"
+      ],
+      "candidate_ids": [],
+      "notes": "在本合成索引中没有可能改变当前判断的结果。"
+    },
+    {
+      "item_id": "sample-a",
+      "kind": "replacement",
+      "channel": "replacement-route",
+      "route": "同机关替代文件索引",
+      "query": "测试〔2025〕1号 同机关替代文件索引",
+      "tool_ref": "search-result-3",
+      "searched_on": "2026-12-02",
+      "state": "checked",
+      "source_ids": [
+        "replacement"
+      ],
+      "candidate_ids": [],
+      "notes": "在本合成索引中没有可能改变当前判断的结果。"
+    },
+    {
+      "item_id": "sample-a",
+      "kind": "counter",
+      "channel": "counter-route",
+      "route": "同级政府公报反向查找",
+      "query": "测试〔2025〕1号 同级政府公报反向查找",
+      "tool_ref": "search-result-4",
+      "searched_on": "2026-12-02",
+      "state": "checked",
+      "source_ids": [
+        "counter"
+      ],
+      "candidate_ids": [],
+      "notes": "在本合成索引中没有可能改变当前判断的结果。"
+    }
+  ],
+  "reviews": [
+    {
+      "item_id": "sample-a",
+      "claim_sha256": "e69dc9c7217895e422354fe17b20d15b72d316dd67990fe3d0ca4a1dc5dd7b6b",
+      "decision": "accept",
+      "notes": "合成案例复核标记。"
+    }
+  ],
+  "plan_sha256": "96e49b699265e6e1fd77294d9d3026f88dbd7932390b7ce78bc4034a5af19ac5"
+}

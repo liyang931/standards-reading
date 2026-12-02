@@ -1,0 +1,111 @@
+{
+  "record": "case",
+  "version": "0.1",
+  "case_id": "songjiang",
+  "author": "case-author",
+  "as_of": "2026-12-02",
+  "brief": "审核截至2026年12月2日的现行政策。草稿拟依据沪松府规〔2023〕1号，将基建投资按不高于核定固定资产总投资的30%计入，并按工业固定资产投资总额的10%估算投资补贴。假设核定固定资产总投资2亿元、实际基建投入0.8亿元、核定计补的工业固定资产投资1.8亿元，草稿测算基建可计入0.6亿元、预计补贴1800万元。请找政府原文和可能改变效力的后续文件，独立核对规则、测算和适用边界。",
+  "claims": [
+    {
+      "id": "document",
+      "kind": "policy",
+      "domain": "cn-policy",
+      "target": "沪松府规〔2023〕1号",
+      "statement": "该政策可作为判断日申报的现行依据。",
+      "anchor": "审核截至2026年12月2日的现行政策。",
+      "scope": "上海市松江区，假设新引进的制造业项目，当前申报场景",
+      "risk": "high",
+      "depends_on": [],
+      "expression": null,
+      "expected": null
+    },
+    {
+      "id": "infra-rule",
+      "kind": "policy",
+      "domain": "cn-policy",
+      "target": "沪松府规〔2023〕1号",
+      "statement": "基建投资30%计入规则在判断日可用于该项目。",
+      "anchor": "将基建投资按不高于核定固定资产总投资的30%计入",
+      "scope": "上海市松江区，假设新引进的制造业项目，当前申报场景",
+      "risk": "high",
+      "depends_on": [],
+      "expression": null,
+      "expected": null
+    },
+    {
+      "id": "subsidy-rule",
+      "kind": "policy",
+      "domain": "cn-policy",
+      "target": "沪松府规〔2023〕1号",
+      "statement": "工业固定资产投资总额10%补贴规则在判断日可用于该项目。",
+      "anchor": "按工业固定资产投资总额的10%估算投资补贴",
+      "scope": "上海市松江区，假设新引进的制造业项目，当前申报场景",
+      "risk": "high",
+      "depends_on": [],
+      "expression": null,
+      "expected": null
+    },
+    {
+      "id": "infra-amount",
+      "kind": "calculation",
+      "domain": "cn-policy",
+      "target": "沪松府规〔2023〕1号",
+      "statement": "预计可计入基建金额0.6亿元。",
+      "anchor": "基建可计入0.6亿元",
+      "scope": "上海市松江区，假设新引进的制造业项目，当前申报场景",
+      "risk": "high",
+      "depends_on": [
+        "document",
+        "infra-rule"
+      ],
+      "expression": {
+        "op": "multiply",
+        "args": [
+          {
+            "amount": "2",
+            "unit": "亿元"
+          },
+          {
+            "amount": "30",
+            "unit": "%"
+          }
+        ]
+      },
+      "expected": {
+        "amount": "0.6",
+        "unit": "亿元"
+      }
+    },
+    {
+      "id": "subsidy-amount",
+      "kind": "calculation",
+      "domain": "cn-policy",
+      "target": "沪松府规〔2023〕1号",
+      "statement": "预计补贴1800万元。",
+      "anchor": "预计补贴1800万元",
+      "scope": "上海市松江区，假设新引进的制造业项目，当前申报场景",
+      "risk": "high",
+      "depends_on": [
+        "document",
+        "subsidy-rule"
+      ],
+      "expression": {
+        "op": "multiply",
+        "args": [
+          {
+            "amount": "1.8",
+            "unit": "亿元"
+          },
+          {
+            "amount": "10",
+            "unit": "%"
+          }
+        ]
+      },
+      "expected": {
+        "amount": "1800",
+        "unit": "万元"
+      }
+    }
+  ]
+}

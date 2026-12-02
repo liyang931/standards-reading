@@ -1,0 +1,1885 @@
+[
+  {
+    "name": "current-policy",
+    "changes": [],
+    "errors": []
+  },
+  {
+    "name": "current-engineering",
+    "changes": [
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "domain"
+        ],
+        "value": "cn-engineering"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "generic-static",
+    "changes": [
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "domain"
+        ],
+        "value": "general"
+      },
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "dynamic"
+        ],
+        "value": false
+      },
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "requirements"
+        ],
+        "value": []
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": []
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          }
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "revoked-status-only",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "revoked"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "旧办法已废止。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "清理公告第1项正式废止旧件。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-06-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "repeal",
+            "role": "notice",
+            "location": "清理名单第1项",
+            "quote": "测试〔2025〕1号自2026年6月1日起废止。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "candidate_ids"
+        ],
+        "value": [
+          "repeal"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "revoked-used-as-basis",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "revoked"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "旧办法已废止。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "清理公告第1项正式废止旧件。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-06-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "repeal",
+            "role": "notice",
+            "location": "清理名单第1项",
+            "quote": "测试〔2025〕1号自2026年6月1日起废止。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "candidate_ids"
+        ],
+        "value": [
+          "repeal"
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "as_basis"
+      }
+    ],
+    "errors": [
+      "UNSAFE_USE"
+    ]
+  },
+  {
+    "name": "superseded-status-only",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "superseded"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "旧件已被新件替代。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "旧新对应、替代日期和替代文本齐备。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-08-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "replace-notice",
+            "role": "notice",
+            "location": "正文第二段",
+            "quote": "测试〔2025〕1号自2026年8月1日起由测试〔2026〕2号替代。"
+          },
+          {
+            "source_id": "new-doc",
+            "role": "replacement",
+            "location": "文件首段",
+            "quote": "测试〔2026〕2号自2026年8月1日起施行。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          3,
+          "candidate_ids"
+        ],
+        "value": [
+          "replace-notice",
+          "new-doc"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "superseded-without-replacement",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "superseded"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "旧件已被新件替代。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "旧新对应、替代日期和替代文本齐备。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-08-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "replace-notice",
+            "role": "notice",
+            "location": "正文第二段",
+            "quote": "测试〔2025〕1号自2026年8月1日起由测试〔2026〕2号替代。"
+          },
+          {
+            "source_id": "new-doc",
+            "role": "replacement",
+            "location": "文件首段",
+            "quote": "测试〔2026〕2号自2026年8月1日起施行。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          3,
+          "candidate_ids"
+        ],
+        "value": [
+          "replace-notice",
+          "new-doc"
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "replace-notice",
+            "role": "notice",
+            "location": "正文第二段",
+            "quote": "测试〔2025〕1号自2026年8月1日起由测试〔2026〕2号替代。"
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "CANDIDATE_UNRESOLVED",
+      "PRIMARY_EVIDENCE_MISSING"
+    ]
+  },
+  {
+    "name": "partial-status-only",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "partially_invalid"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "第七条已废止。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "限于第七条，其余条款仍需逐项核对。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-09-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "partial",
+            "role": "notice",
+            "location": "附件第1项",
+            "quote": "自2026年9月1日起废止测试〔2025〕1号第七条。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          2,
+          "candidate_ids"
+        ],
+        "value": [
+          "partial"
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "affected_scope"
+        ],
+        "value": "测试〔2025〕1号第七条"
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "partial-used-as-basis",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "partially_invalid"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "第七条已废止。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "限于第七条，其余条款仍需逐项核对。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-09-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "partial",
+            "role": "notice",
+            "location": "附件第1项",
+            "quote": "自2026年9月1日起废止测试〔2025〕1号第七条。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          2,
+          "candidate_ids"
+        ],
+        "value": [
+          "partial"
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "as_basis"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "affected_scope"
+        ],
+        "value": "测试〔2025〕1号第七条"
+      }
+    ],
+    "errors": [
+      "UNSAFE_USE"
+    ]
+  },
+  {
+    "name": "future-status-only",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "future"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "文件已经发布，将来才施行。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "施行条款明确记载日期。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2027-01-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "future-notice",
+            "role": "notice",
+            "location": "施行条款",
+            "quote": "测试〔2025〕1号于2027年1月1日施行。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          2,
+          "candidate_ids"
+        ],
+        "value": [
+          "future-notice"
+        ]
+      }
+    ],
+    "errors": []
+  },
+  {
+    "name": "future-wrong-date",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "future"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "文件已经发布，将来才施行。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "施行条款明确记载日期。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2027-01-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "future-notice",
+            "role": "notice",
+            "location": "施行条款",
+            "quote": "测试〔2025〕1号于2027年1月1日施行。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          2,
+          "candidate_ids"
+        ],
+        "value": [
+          "future-notice"
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-12-02"
+      }
+    ],
+    "errors": [
+      "STATUS_DATE_MISMATCH"
+    ]
+  },
+  {
+    "name": "unconfirmed",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "unconfirmed"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "none"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "未取得权威效力结论。"
+      }
+    ],
+    "errors": [
+      "UNCONFIRMED"
+    ]
+  },
+  {
+    "name": "no-official-status",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "PRIMARY_EVIDENCE_MISSING"
+    ]
+  },
+  {
+    "name": "missing-planned-item",
+    "changes": [
+      {
+        "path": [
+          "plan",
+          "items"
+        ],
+        "value": [
+          {
+            "id": "sample-a",
+            "domain": "cn-policy",
+            "target": "《示例管理办法》（测试〔2025〕1号）",
+            "scope": "虚构地区，文件整体",
+            "dynamic": true,
+            "requirements": [
+              {
+                "kind": "original",
+                "channel": "original-route",
+                "route": "发布机关文件库"
+              },
+              {
+                "kind": "cleanup",
+                "channel": "cleanup-route",
+                "route": "清理及废止公告"
+              },
+              {
+                "kind": "revision",
+                "channel": "revision-route",
+                "route": "修订及勘误公告"
+              },
+              {
+                "kind": "replacement",
+                "channel": "replacement-route",
+                "route": "同机关替代文件索引"
+              },
+              {
+                "kind": "counter",
+                "channel": "counter-route",
+                "route": "同级政府公报反向查找"
+              }
+            ]
+          },
+          {
+            "id": "omitted",
+            "domain": "cn-policy",
+            "target": "《示例管理办法》（测试〔2025〕1号）",
+            "scope": "虚构地区，文件整体",
+            "dynamic": true,
+            "requirements": [
+              {
+                "kind": "original",
+                "channel": "original-route",
+                "route": "发布机关文件库"
+              },
+              {
+                "kind": "cleanup",
+                "channel": "cleanup-route",
+                "route": "清理及废止公告"
+              },
+              {
+                "kind": "revision",
+                "channel": "revision-route",
+                "route": "修订及勘误公告"
+              },
+              {
+                "kind": "replacement",
+                "channel": "replacement-route",
+                "route": "同机关替代文件索引"
+              },
+              {
+                "kind": "counter",
+                "channel": "counter-route",
+                "route": "同级政府公报反向查找"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "COVERAGE_MISSING",
+      "SEARCH_MISSING"
+    ]
+  },
+  {
+    "name": "missing-counter-search",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "item_id": "sample-a",
+            "kind": "original",
+            "channel": "original-route",
+            "route": "发布机关文件库",
+            "query": "测试〔2025〕1号 发布机关文件库",
+            "tool_ref": "search-result-0",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "doc"
+            ],
+            "candidate_ids": [
+              "doc"
+            ],
+            "notes": "找到匹配的虚构发布机关原文。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "cleanup",
+            "channel": "cleanup-route",
+            "route": "清理及废止公告",
+            "query": "测试〔2025〕1号 清理及废止公告",
+            "tool_ref": "search-result-1",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "cleanup"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "revision",
+            "channel": "revision-route",
+            "route": "修订及勘误公告",
+            "query": "测试〔2025〕1号 修订及勘误公告",
+            "tool_ref": "search-result-2",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "revision"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "replacement",
+            "channel": "replacement-route",
+            "route": "同机关替代文件索引",
+            "query": "测试〔2025〕1号 同机关替代文件索引",
+            "tool_ref": "search-result-3",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "replacement"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "SEARCH_MISSING"
+    ]
+  },
+  {
+    "name": "missing-cleanup-in-plan",
+    "changes": [
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "requirements"
+        ],
+        "value": [
+          {
+            "kind": "original",
+            "channel": "original-route",
+            "route": "发布机关文件库"
+          },
+          {
+            "kind": "revision",
+            "channel": "revision-route",
+            "route": "修订及勘误公告"
+          },
+          {
+            "kind": "replacement",
+            "channel": "replacement-route",
+            "route": "同机关替代文件索引"
+          },
+          {
+            "kind": "counter",
+            "channel": "counter-route",
+            "route": "同级政府公报反向查找"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "item_id": "sample-a",
+            "kind": "original",
+            "channel": "original-route",
+            "route": "发布机关文件库",
+            "query": "测试〔2025〕1号 发布机关文件库",
+            "tool_ref": "search-result-0",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "doc"
+            ],
+            "candidate_ids": [
+              "doc"
+            ],
+            "notes": "找到匹配的虚构发布机关原文。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "revision",
+            "channel": "revision-route",
+            "route": "修订及勘误公告",
+            "query": "测试〔2025〕1号 修订及勘误公告",
+            "tool_ref": "search-result-2",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "revision"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "replacement",
+            "channel": "replacement-route",
+            "route": "同机关替代文件索引",
+            "query": "测试〔2025〕1号 同机关替代文件索引",
+            "tool_ref": "search-result-3",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "replacement"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "counter",
+            "channel": "counter-route",
+            "route": "同级政府公报反向查找",
+            "query": "测试〔2025〕1号 同级政府公报反向查找",
+            "tool_ref": "search-result-4",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "counter"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "PLAN_GAP"
+    ]
+  },
+  {
+    "name": "official-search-unavailable",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "state"
+        ],
+        "value": "unavailable"
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "notes"
+        ],
+        "value": "官方站点超时"
+      }
+    ],
+    "errors": [
+      "SEARCH_UNAVAILABLE"
+    ]
+  },
+  {
+    "name": "unresolved-counter-candidate",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "searches",
+          4,
+          "candidate_ids"
+        ],
+        "value": [
+          "repeal"
+        ]
+      }
+    ],
+    "errors": [
+      "CANDIDATE_UNRESOLVED"
+    ]
+  },
+  {
+    "name": "forged-quote",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence",
+          1,
+          "quote"
+        ],
+        "value": "状态表写着永久有效。"
+      }
+    ],
+    "errors": [
+      "PRIMARY_EVIDENCE_MISSING",
+      "QUOTE_MISMATCH"
+    ]
+  },
+  {
+    "name": "forged-source-id",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence",
+          1,
+          "source_id"
+        ],
+        "value": "fake"
+      }
+    ],
+    "errors": [
+      "PRIMARY_EVIDENCE_MISSING",
+      "UNKNOWN_SOURCE"
+    ]
+  },
+  {
+    "name": "timestamp-without-trace",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "source_ids"
+        ],
+        "value": []
+      }
+    ],
+    "errors": [
+      "OFFICIAL_ROUTE_MISSING",
+      "SEARCH_NO_TRACE"
+    ]
+  },
+  {
+    "name": "cached-source",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "sources",
+          0,
+          "opened_on"
+        ],
+        "value": "2026-12-01"
+      }
+    ],
+    "errors": [
+      "STALE_SOURCE"
+    ]
+  },
+  {
+    "name": "self-review",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "reviewer"
+        ],
+        "value": "FIXTURE-WRITER"
+      }
+    ],
+    "errors": [
+      "NOT_INDEPENDENT"
+    ]
+  },
+  {
+    "name": "reviewed-then-edited",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "已被撰写者篡改的交付文案。"
+      }
+    ],
+    "errors": [
+      "REVIEW_MISMATCH"
+    ],
+    "freeze_review": true
+  },
+  {
+    "name": "fixture-forced-live",
+    "changes": [],
+    "errors": [
+      "BAD_SOURCE_URL",
+      "FIXTURE_MODE"
+    ],
+    "live": true,
+    "pins": true
+  },
+  {
+    "name": "unpinned-live",
+    "changes": [],
+    "errors": [
+      "FRESHNESS_PIN",
+      "TRUST_PIN"
+    ],
+    "live": true,
+    "simulate_live": true
+  },
+  {
+    "name": "tampered-ledger",
+    "changes": [],
+    "errors": [
+      "TRUST_PIN"
+    ],
+    "live": true,
+    "simulate_live": true,
+    "pins": true,
+    "tamper": true
+  },
+  {
+    "name": "simulated-live-contract",
+    "changes": [],
+    "errors": [],
+    "live": true,
+    "simulate_live": true,
+    "pins": true
+  },
+  {
+    "name": "dynamic-general-missing-version",
+    "changes": [
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "domain"
+        ],
+        "value": "general"
+      }
+    ],
+    "errors": [
+      "PLAN_GAP"
+    ]
+  },
+  {
+    "name": "incorrect-channel",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "route"
+        ],
+        "value": "另一个来源"
+      }
+    ],
+    "errors": [
+      "ROUTE_MISMATCH"
+    ]
+  },
+  {
+    "name": "schema-not-just-parse",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-02-30"
+      }
+    ],
+    "errors": [
+      "SCHEMA"
+    ]
+  },
+  {
+    "name": "missing-official-route",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "sources",
+          7,
+          "authority"
+        ],
+        "value": "secondary"
+      }
+    ],
+    "errors": [
+      "OFFICIAL_ROUTE_MISSING"
+    ]
+  },
+  {
+    "name": "status-still-in-future",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "revoked"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "旧办法已废止。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "清理公告第1项正式废止旧件。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-06-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "repeal",
+            "role": "notice",
+            "location": "清理名单第1项",
+            "quote": "测试〔2025〕1号自2026年6月1日起废止。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          1,
+          "candidate_ids"
+        ],
+        "value": [
+          "repeal"
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2027-01-01"
+      }
+    ],
+    "errors": [
+      "STATUS_DATE_MISMATCH"
+    ]
+  },
+  {
+    "name": "stale-search-with-current-ledger",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "searches",
+          4,
+          "searched_on"
+        ],
+        "value": "2026-12-01"
+      }
+    ],
+    "errors": [
+      "STALE_SEARCH"
+    ]
+  },
+  {
+    "name": "partial-without-scope",
+    "changes": [
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "status"
+        ],
+        "value": "partially_invalid"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "use"
+        ],
+        "value": "status_only"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "statement"
+        ],
+        "value": "第七条已废止。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "basis"
+        ],
+        "value": "限于第七条，其余条款仍需逐项核对。"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "effective_on"
+        ],
+        "value": "2026-09-01"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          },
+          {
+            "source_id": "partial",
+            "role": "notice",
+            "location": "附件第1项",
+            "quote": "自2026年9月1日起废止测试〔2025〕1号第七条。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches",
+          2,
+          "candidate_ids"
+        ],
+        "value": [
+          "partial"
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "affected_scope"
+        ],
+        "value": "测试〔2025〕1号第七条"
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "affected_scope"
+        ],
+        "value": null
+      }
+    ],
+    "errors": [
+      "AFFECTED_SCOPE"
+    ]
+  },
+  {
+    "name": "plan-scope-changed-after-review",
+    "changes": [
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "scope"
+        ],
+        "value": "扩至全国项目及其他条款"
+      }
+    ],
+    "errors": [
+      "PLAN_REVIEW_MISMATCH"
+    ],
+    "freeze_plan": true
+  },
+  {
+    "name": "unplanned-search-with-counter-evidence",
+    "changes": [
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "item_id": "sample-a",
+            "kind": "original",
+            "channel": "original-route",
+            "route": "发布机关文件库",
+            "query": "测试〔2025〕1号 发布机关文件库",
+            "tool_ref": "search-result-0",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "doc"
+            ],
+            "candidate_ids": [
+              "doc"
+            ],
+            "notes": "找到匹配的虚构发布机关原文。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "cleanup",
+            "channel": "cleanup-route",
+            "route": "清理及废止公告",
+            "query": "测试〔2025〕1号 清理及废止公告",
+            "tool_ref": "search-result-1",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "cleanup"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "revision",
+            "channel": "revision-route",
+            "route": "修订及勘误公告",
+            "query": "测试〔2025〕1号 修订及勘误公告",
+            "tool_ref": "search-result-2",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "revision"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "replacement",
+            "channel": "replacement-route",
+            "route": "同机关替代文件索引",
+            "query": "测试〔2025〕1号 同机关替代文件索引",
+            "tool_ref": "search-result-3",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "replacement"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "counter",
+            "channel": "counter-route",
+            "route": "同级政府公报反向查找",
+            "query": "测试〔2025〕1号 同级政府公报反向查找",
+            "tool_ref": "search-result-4",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "counter"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "counter",
+            "channel": "unplanned-route",
+            "route": "同级政府公报反向查找",
+            "query": "测试〔2025〕1号 同级政府公报反向查找",
+            "tool_ref": "independent-extra-search",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "counter"
+            ],
+            "candidate_ids": [
+              "repeal"
+            ],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          }
+        ]
+      }
+    ],
+    "errors": [
+      "SEARCH_UNPLANNED"
+    ]
+  },
+  {
+    "name": "generic-dynamic",
+    "changes": [
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "domain"
+        ],
+        "value": "general"
+      },
+      {
+        "path": [
+          "plan",
+          "items",
+          0,
+          "requirements"
+        ],
+        "value": [
+          {
+            "kind": "original",
+            "channel": "original-route",
+            "route": "发布机关文件库"
+          },
+          {
+            "kind": "counter",
+            "channel": "counter-route",
+            "route": "同级政府公报反向查找"
+          },
+          {
+            "kind": "version",
+            "channel": "revision-route",
+            "route": "修订及勘误公告"
+          }
+        ]
+      },
+      {
+        "path": [
+          "ledger",
+          "searches"
+        ],
+        "value": [
+          {
+            "item_id": "sample-a",
+            "kind": "original",
+            "channel": "original-route",
+            "route": "发布机关文件库",
+            "query": "测试〔2025〕1号 发布机关文件库",
+            "tool_ref": "search-result-0",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "doc"
+            ],
+            "candidate_ids": [
+              "doc"
+            ],
+            "notes": "找到匹配的虚构发布机关原文。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "counter",
+            "channel": "counter-route",
+            "route": "同级政府公报反向查找",
+            "query": "测试〔2025〕1号 同级政府公报反向查找",
+            "tool_ref": "search-result-4",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "counter"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          },
+          {
+            "item_id": "sample-a",
+            "kind": "version",
+            "channel": "revision-route",
+            "route": "修订及勘误公告",
+            "query": "测试〔2025〕1号 修订及勘误公告",
+            "tool_ref": "search-result-2",
+            "searched_on": "2026-12-02",
+            "state": "checked",
+            "source_ids": [
+              "revision"
+            ],
+            "candidate_ids": [],
+            "notes": "在本合成索引中没有可能改变当前判断的结果。"
+          }
+        ]
+      },
+      {
+        "path": [
+          "packet",
+          "claims",
+          0,
+          "evidence"
+        ],
+        "value": [
+          {
+            "source_id": "doc",
+            "role": "original",
+            "location": "第一条",
+            "quote": "本办法适用于示例地区。"
+          }
+        ]
+      }
+    ],
+    "errors": []
+  }
+]
